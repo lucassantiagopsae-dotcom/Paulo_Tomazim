@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNCC Sem Sofrência — Workshop Gratuito | Prof. Paulo Tomazinho</title>
+  <meta name="description" content="Workshop gratuito ao vivo com Prof. Paulo Tomazinho. 1º de abril, 19h30, YouTube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0F1E36;
+      --navy-mid:    #1A2B4A;
+      --navy-light:  #243d68;
+      --amber:       #F5A623;
+      --amber-dark:  #C97F00;
+      --amber-pale:  #FFF3D6;
+      --cream:       #F7F3EC;
+      --cream-dark:  #EDE6D6;
+      --off-white:   #FDFAF5;
+      --text:        #1A2B4A;
+      --text-soft:   #4A5568;
+      --text-muted:  #8A97AA;
+      --white:       #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--off-white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────── */
+    .container   { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .container-sm{ max-width:  760px; margin: 0 auto; padding: 0 32px; }
+
+    .label {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+    .label-light { color: rgba(245,166,35,0.80); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 36px;
+      border-radius: 5px;
+      transition: all 0.22s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: var(--navy);
+      box-shadow: 0 6px 30px rgba(245,166,35,0.38);
+    }
+    .btn-amber:hover {
+      background: #fdb73a;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(245,166,35,0.50);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-arrow::after { content: '→'; font-size: 1rem; }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(10, 20, 40, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .nav-logo-top {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--amber);
+    }
+    .nav-logo-bottom {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem; color: rgba(255,255,255,0.85);
+    }
+    .nav-cta {
+      background: var(--amber); color: var(--navy);
+      font-weight: 700; font-size: 0.74rem; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      padding: 10px 22px; border-radius: 4px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: #fdb73a; }
+
+    /* ─────────────────────────────────────────
+       HERO  (split layout)
+    ───────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative grid lines */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    /* amber glow top-right */
+    .hero::after {
+      content: '';
+      position: absolute; top: -120px; right: 300px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245,166,35,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding: 80px 64px 80px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; z-index: 1;
+    }
+
+    .hero-event-strip {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 36px;
+    }
+    .hero-event-strip .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero-event-strip .live-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--amber);
+    }
+    .hero-event-strip .sep {
+      color: rgba(255,255,255,0.2); margin: 0 4px;
+    }
+    .hero-event-strip .info {
+      font-size: 0.78rem; color: rgba(255,255,255,0.55);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.18;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .hero-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 16px;
+    }
+
+    /* ── HERO IMAGE PANEL ── */
+    .hero-image-panel {
+      position: relative;
+      background: var(--navy-mid);
+      overflow: hidden;
+    }
+    .hero-image-panel::before {
+      /* amber vertical accent */
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--amber), transparent);
+    }
+
+    /* ── IMAGE PLACEHOLDER ZONE ──
+       Troque o background pela foto real do Paulo:
+       background: url('foto-paulo.jpg') center/cover no-repeat;
+    */
+    .hero-img-placeholder {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(175deg, rgba(245,166,35,0.06) 0%, rgba(10,20,40,0.0) 50%),
+        linear-gradient(to bottom, var(--navy-mid), #0d1a2e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+    .hero-img-overlay-card {
+      background: rgba(10,20,40,0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245,166,35,0.20);
+      border-radius: 10px;
+      padding: 22px 26px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-img-overlay-card .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--white); font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .hero-img-overlay-card .role {
+      font-size: 0.76rem; color: rgba(255,255,255,0.50);
+    }
+    .hero-img-overlay-card .stat-line {
+      display: flex; gap: 20px; margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-img-overlay-card .stat-item {}
+    .hero-img-overlay-card .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--amber); font-weight: 700;
+    }
+    .hero-img-overlay-card .stat-lbl {
+      font-size: 0.68rem; color: rgba(255,255,255,0.40);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    /* ── placeholder icon (remove when using real photo) ── */
+    .photo-placeholder-icon {
+      font-size: 7rem; color: rgba(245,166,35,0.10);
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      user-select: none; pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────
+       COUNTDOWN BAR
+    ───────────────────────────────────────── */
+    .countdown {
+      background: #0B1525;
+      border-bottom: 1px solid rgba(245,166,35,0.15);
+      padding: 24px 32px;
+    }
+    .countdown-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .countdown-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--amber); white-space: nowrap;
+    }
+    .countdown-units {
+      display: flex; gap: 6px; align-items: center;
+    }
+    .cd-unit {
+      text-align: center; min-width: 56px;
+    }
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: var(--white); font-weight: 700;
+      line-height: 1; display: block;
+    }
+    .cd-lbl {
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted); margin-top: 3px;
+    }
+    .cd-sep {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: rgba(245,166,35,0.30);
+      margin: 0 2px; align-self: flex-start; padding-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────
+       PAIN SECTION
+    ───────────────────────────────────────── */
+    .pain {
+      padding: 100px 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    /* decorative large number */
+    .pain::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 26rem; font-weight: 800;
+      color: rgba(26,43,74,0.04);
+      position: absolute; top: -60px; right: -40px;
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .pain-heading {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; margin-bottom: 28px;
+      color: var(--navy);
+    }
+    .pain-body {
+      font-size: 1.02rem; color: var(--text-soft);
+      line-height: 1.80; margin-bottom: 22px;
+    }
+    .pain-body strong { color: var(--navy); }
+
+    .pain-callout {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-top: 36px;
+    }
+    .pain-callout p {
+      font-size: 1.08rem; color: rgba(255,255,255,0.80); line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .pain-callout .highlight {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--amber); font-style: italic; font-weight: 600;
+    }
+
+    /* quotes card */
+    .pain-quotes-card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 40px rgba(26,43,74,0.07);
+      position: sticky; top: 90px;
+    }
+    .pain-quotes-card .card-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 20px;
+    }
+    .pain-quote-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .pain-quote-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pain-quote-item .q-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--amber-pale); color: var(--amber-dark);
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .pain-quote-item .q-text {
+      font-size: 0.95rem; font-style: italic;
+      color: var(--text); line-height: 1.6;
+    }
+
+    /* ── PAIN IMAGE PLACEHOLDER ──
+       Adicione aqui uma foto de uma sala de reunião pedagógica
+       ou professores em reunião, estilo documental.
+       Resolução sugerida: 800×500px
+    */
+    .pain-img-wrap {
+      margin-top: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      height: 200px;
+      background:
+        linear-gradient(135deg, rgba(26,43,74,0.85), rgba(26,43,74,0.60)),
+        #c5cdd8;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--cream-dark);
+    }
+    .pain-img-wrap .img-hint {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-align: center; padding: 0 20px;
+    }
+    .pain-img-wrap .img-hint strong {
+      display: block; font-size: 0.85rem;
+      color: rgba(255,255,255,0.70); margin-bottom: 4px;
+      text-transform: none; letter-spacing: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       SOLUTION
+    ───────────────────────────────────────── */
+    .solution {
+      background: var(--navy);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .solution::after {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .solution-intro {
+      text-align: center;
+      max-width: 640px; margin: 0 auto 64px;
+    }
+    .solution-intro h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--white); font-weight: 700; margin-bottom: 16px;
+    }
+    .solution-intro p {
+      font-size: 1rem; color: rgba(255,255,255,0.60); line-height: 1.75;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+    .checklist li {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .checklist li:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(245,166,35,0.25);
+    }
+    .checklist li .ck {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(245,166,35,0.15);
+      color: var(--amber); font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .checklist li .ck-body { font-size: 0.96rem; color: rgba(255,255,255,0.82); line-height: 1.65; }
+    .checklist li .ck-body strong { color: var(--white); }
+
+    /* NOT box */
+    .not-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 0;
+    }
+    .not-card {
+      border-radius: 12px;
+      padding: 36px 32px;
+    }
+    .not-card.dark {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .not-card.amber-border {
+      background: rgba(245,166,35,0.05);
+      border: 1px solid rgba(245,166,35,0.25);
+    }
+    .not-card .card-tag {
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .not-card.dark .card-tag  { color: var(--text-muted); }
+    .not-card.amber-border .card-tag { color: var(--amber); }
+    .not-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; margin-bottom: 16px;
+    }
+    .not-card.dark h3      { color: rgba(255,255,255,0.60); }
+    .not-card.amber-border h3 { color: var(--white); }
+    .not-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .not-list li {
+      font-size: 0.90rem; line-height: 1.55; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .not-card.dark .not-list li    { color: rgba(255,255,255,0.40); }
+    .not-card.amber-border .not-list li { color: rgba(255,255,255,0.75); }
+    .not-list li::before { content: '×'; }
+    .not-card.dark .not-list li::before    { color: rgba(255,255,255,0.25); }
+    .not-card.amber-border .not-list li::before { color: var(--amber); content: '✔'; }
+
+    /* stats */
+    .stats-strip {
+      display: flex; justify-content: center; gap: 0;
+      margin-top: 64px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 56px;
+    }
+    .stat-item {
+      text-align: center; flex: 1;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding: 0 32px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; color: var(--amber); font-weight: 700; line-height: 1;
+    }
+    .stat-sub {
+      font-size: 0.78rem; color: rgba(255,255,255,0.38);
+      letter-spacing: 0.05em; margin-top: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       AUTHORITY
+    ───────────────────────────────────────── */
+    .authority {
+      background: var(--off-white);
+      padding: 110px 0;
+      position: relative;
+    }
+    /* background accent */
+    .authority::before {
+      content: '';
+      position: absolute; top: 0; left: 0; bottom: 0;
+      width: 42%;
+      background: var(--cream);
+      pointer-events: none;
+    }
+
+    .authority-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 80px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── AUTHORITY IMAGE ZONE ──
+       Troque pela foto real do Paulo em palestra ou conversa.
+       Ideal: foto vertical, expressão acolhedora, contexto de formação.
+       Resolução sugerida: 880×1060px mínimo
+       CSS: background: url('paulo-tomazinho.jpg') center top/cover;
+    */
+    .authority-photo-wrap {
+      position: relative;
+    }
+    .authority-img {
+      width: 100%; aspect-ratio: 4/5;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        linear-gradient(170deg, #1e3358 0%, #0d1a2e 100%);
+      display: flex; align-items: flex-end;
+      position: relative;
+    }
+    .authority-img::before {
+      /* subtle texture */
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(245,166,35,0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .authority-img-hint {
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .authority-img-hint .initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: rgba(245,166,35,0.15);
+      line-height: 1; font-weight: 700;
+    }
+    .authority-img-hint .caption {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.18);
+      margin-top: 8px;
+    }
+    .authority-badge-floating {
+      position: absolute;
+      top: 24px; right: -20px;
+      background: var(--amber);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(245,166,35,0.40);
+      z-index: 2;
+    }
+    .authority-badge-floating .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 700; line-height: 1;
+    }
+    .authority-badge-floating .badge-txt {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-top: 3px;
+    }
+
+    /* second small badge */
+    .authority-badge2 {
+      position: absolute;
+      bottom: 28px; left: -20px;
+      background: var(--navy);
+      border: 1px solid rgba(245,166,35,0.25);
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      z-index: 2;
+    }
+    .authority-badge2 .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--amber);
+    }
+    .authority-badge2 .badge-txt {
+      font-size: 0.60rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: rgba(255,255,255,0.50); margin-top: 4px;
+    }
+
+    .authority-content { padding-top: 12px; }
+    .authority-content h2 {
+      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+      font-weight: 700; color: var(--navy); margin-bottom: 24px; line-height: 1.2;
+    }
+    .authority-body {
+      font-size: 1rem; color: var(--text-soft); line-height: 1.80; margin-bottom: 18px;
+    }
+    .authority-body strong { color: var(--navy); }
+
+    .authority-quote {
+      border-left: 3px solid var(--amber);
+      padding: 16px 22px;
+      margin: 28px 0;
+      background: var(--amber-pale);
+      border-radius: 0 8px 8px 0;
+    }
+    .authority-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--navy); line-height: 1.6; font-weight: 600;
+    }
+
+    /* ── AUTHORITY PHOTO 2 (horizontal context) ──
+       Foto menor de Paulo com professores / em sala.
+       Resolução sugerida: 700×280px
+       Estilo documental/natural, não posado.
+    */
+    .authority-context-img {
+      margin-top: 28px;
+      border-radius: 8px; overflow: hidden;
+      height: 180px;
+      background: linear-gradient(135deg, #1a2b4a 0%, #243d68 100%);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--cream-dark);
+      position: relative;
+    }
+    .authority-context-img .img-note {
+      text-align: center;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.30);
+    }
+    .authority-context-img .img-note strong {
+      display: block; color: rgba(255,255,255,0.55);
+      font-size: 0.8rem; margin-bottom: 4px;
+      text-transform: none; letter-spacing: 0;
+    }
+
+    .tags-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px;
+    }
+    .tag {
+      background: var(--cream-dark);
+      color: var(--navy);
+      font-size: 0.76rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px;
+    }
+
+    /* ─────────────────────────────────────────
+       FINAL CTA
+    ───────────────────────────────────────── */
+    .final-cta {
+      background: var(--navy);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,166,35,0.40), transparent);
+    }
+    .final-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      min-height: 640px;
+    }
+    .final-cta-content {
+      padding: 90px 64px 90px 80px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .final-cta h2 {
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      color: var(--white); font-weight: 700; margin-bottom: 22px; line-height: 1.2;
+    }
+    .final-cta-body {
+      font-size: 1.05rem; color: rgba(255,255,255,0.68);
+      line-height: 1.80; max-width: 520px; margin-bottom: 40px;
+    }
+    .final-cta-body strong { color: var(--white); }
+
+    .event-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 40px; max-width: 420px;
+    }
+    .event-cell {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .event-cell .ev-icon { font-size: 1.1rem; margin-bottom: 5px; }
+    .event-cell .ev-label {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px;
+    }
+    .event-cell .ev-val {
+      font-size: 0.9rem; font-weight: 600; color: var(--white);
+    }
+
+    .cta-note {
+      margin-top: 18px;
+      font-size: 0.80rem; color: rgba(255,255,255,0.32);
+      max-width: 440px; line-height: 1.6;
+    }
+
+    /* ── FINAL CTA SIDE IMAGE ──
+       Foto do Paulo em palestra ou em conversa próxima.
+       Resolução sugerida: 840×1280px (vertical)
+       CSS: background: url('paulo-evento.jpg') center/cover;
+    */
+    .final-cta-img {
+      position: relative;
+      background: linear-gradient(175deg, #1e3358, #0a1525);
+      overflow: hidden;
+    }
+    .final-cta-img::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(245,166,35,0.35), transparent);
+    }
+    .final-cta-img-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .final-cta-img-hint {
+      text-align: center; padding: 0 32px;
+    }
+    .final-cta-img-hint .ph-icon {
+      font-size: 4rem; color: rgba(245,166,35,0.10); margin-bottom: 10px;
+    }
+    .final-cta-img-hint .ph-text {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.18);
+    }
+    .final-cta-img-hint .ph-text strong {
+      display: block; color: rgba(255,255,255,0.35);
+      font-size: 0.82rem; margin-bottom: 5px;
+      text-transform: none; letter-spacing: 0;
+    }
+    .final-cta-quote {
+      position: absolute; bottom: 32px; left: 28px; right: 28px;
+      background: rgba(10,20,40,0.80);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245,166,35,0.15);
+      border-radius: 10px; padding: 20px 22px;
+    }
+    .final-cta-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; font-style: italic;
+      color: rgba(255,255,255,0.75); line-height: 1.6;
+    }
+    .final-cta-quote .q-attr {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem; color: var(--amber);
+      font-style: normal; font-weight: 600;
+      letter-spacing: 0.06em; margin-top: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: #06101E;
+      padding: 36px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.30);
+    }
+    .footer-brand span { color: rgba(245,166,35,0.55); }
+    .footer-copy {
+      font-size: 0.70rem; color: rgba(255,255,255,0.18);
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────────────────
+       EXIT POPUP
+    ───────────────────────────────────────── */
+    .popup-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(6, 12, 24, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .popup-overlay.open { display: flex; }
+
+    .popup {
+      background: var(--off-white);
+      border-radius: 14px;
+      max-width: 500px; width: 100%;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.60);
+      position: relative;
+    }
+    .popup-top {
+      background: var(--navy);
+      padding: 32px 36px 28px;
+      position: relative;
+    }
+    .popup-top::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    }
+    .popup-close {
+      position: absolute; top: 16px; right: 18px;
+      background: rgba(255,255,255,0.08); border: none;
+      width: 28px; height: 28px; border-radius: 50%;
+      color: rgba(255,255,255,0.50); font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .popup-close:hover { background: rgba(255,255,255,0.15); }
+    .popup-top .pt-label {
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 10px;
+    }
+    .popup-top h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--white); line-height: 1.3;
+    }
+    .popup-body { padding: 28px 36px 32px; }
+    .popup-body p {
+      font-size: 0.95rem; color: var(--text-soft); margin-bottom: 22px; line-height: 1.65;
+    }
+    .popup-stay {
+      display: block; text-align: center; margin-top: 14px;
+      font-size: 0.80rem; color: var(--text-muted);
+      cursor: pointer; text-decoration: underline;
+      text-underline-offset: 3px;
+      background: none; border: none; width: 100%;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-content { padding: 60px 32px 40px; }
+      .hero-image-panel { height: 340px; }
+      .hero-img-placeholder { justify-content: flex-end; }
+
+      .pain-grid { grid-template-columns: 1fr; gap: 40px; }
+      .pain-quotes-card { position: static; }
+
+      .authority-grid { grid-template-columns: 1fr; }
+      .authority::before { display: none; }
+      .authority-badge-floating { right: 16px; }
+      .authority-badge2 { left: 16px; }
+      .authority-img { aspect-ratio: 16/9; }
+
+      .final-cta-grid { grid-template-columns: 1fr; }
+      .final-cta-img { display: none; }
+      .final-cta-content { padding: 72px 32px; }
+
+      .checklist { grid-template-columns: 1fr; }
+      .not-section { grid-template-columns: 1fr; }
+      .stats-strip { gap: 0; flex-wrap: wrap; }
+      .stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 24px 0; }
+      .stat-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 600px) {
+      .container, .container-sm { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .hero-content { padding: 48px 20px 32px; }
+      .final-cta-content { padding: 60px 20px; }
+      .pain { padding: 72px 0; }
+      .solution { padding: 72px 0; }
+      .authority { padding: 72px 0; }
+      .event-grid { grid-template-columns: 1fr 1fr; }
+      .popup-top, .popup-body { padding-left: 24px; padding-right: 24px; }
+      .footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="nav-logo-top">Escola de Didática</span>
+        <span class="nav-logo-bottom">Prof. Paulo Tomazinho</span>
+      </div>
+      <a href="#inscricao" class="nav-cta">Reservar vaga gratuita</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+  <section class="hero" id="topo">
+    <!-- LEFT: Content -->
+    <div class="hero-content">
+      <div class="hero-event-strip">
+        <span class="dot"></span>
+        <span class="live-label">Ao vivo</span>
+        <span class="sep">·</span>
+        <span class="info">1º de abril · 19h30 · YouTube · Gratuito</span>
+      </div>
+
+      <h1>
+        A BNCC não é<br />o problema.<br />
+        <em>O jeito que te ensinaram<br />a usar ela, sim.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Neste workshop gratuito ao vivo, você vai descobrir como transformar a BNCC de obrigação burocrática em bússola pedagógica — sem angústia, sem perder tempo e sem precisar virar especialista em documentos.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#inscricao" class="btn btn-amber btn-arrow">Quero minha vaga gratuita</a>
+        <a href="#sobre" class="btn btn-outline">Sobre o workshop</a>
+      </div>
+      <p class="hero-note">Sem cadastro complicado. Só aparecer.</p>
+    </div>
+
+    <!-- RIGHT: Image panel
+         ┌────────────────────────────────────────┐
+         │  SUBSTITUIR POR: foto do Paulo         │
+         │  Retrato ou 3/4, expressão de conversa │
+         │  Fundo escuro ou wall de auditório     │
+         │  Resolução mínima: 840×960px           │
+         └────────────────────────────────────────┘
+    -->
+    <div class="hero-image-panel">
+      <div class="hero-img-placeholder">
+        <div class="photo-placeholder-icon">◎</div>
+        <div class="hero-img-overlay-card">
+          <div class="name">Prof. Paulo Tomazinho</div>
+          <div class="role">Doutor em Educação · Formador Docente</div>
+          <div class="stat-line">
+            <div class="stat-item">
+              <div class="stat-val">20k+</div>
+              <div class="stat-lbl">professores</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">20+</div>
+              <div class="stat-lbl">anos</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">100</div>
+              <div class="stat-lbl">escolas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       COUNTDOWN
+  ══════════════════════════════════ -->
+  <div class="countdown">
+    <div class="countdown-inner">
+      <div class="countdown-label">Workshop começa em</div>
+      <div class="countdown-units">
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-d">--</span>
+          <span class="cd-lbl">dias</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-h">--</span>
+          <span class="cd-lbl">horas</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-m">--</span>
+          <span class="cd-lbl">min</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-s">--</span>
+          <span class="cd-lbl">seg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PAIN
+  ══════════════════════════════════ -->
+  <section class="pain" id="sobre">
+    <div class="container">
+      <div class="pain-grid">
+
+        <!-- Left: copy -->
+        <div>
+          <div class="label">O problema real</div>
+          <h2 class="pain-heading">Você já se sentiu assim<br />com a BNCC?</h2>
+
+          <p class="pain-body">
+            Você abre o documento oficial... e fecha logo em seguida. São <strong>600 páginas</strong> de competências, habilidades, siglas e linguagem técnica que parece ter sido escrita pra ninguém entender de verdade.
+          </p>
+          <p class="pain-body">
+            Na reunião pedagógica, todo mundo concorda que "precisa alinhar à BNCC". Na hora de planejar, cada professor faz do seu jeito — e ninguém sabe ao certo se está certo.
+          </p>
+          <p class="pain-body">
+            E você, no meio disso tudo, carregando uma culpa que <strong>não é sua</strong>.
+          </p>
+
+          <div class="pain-callout">
+            <p>A maioria dos professores nunca recebeu uma formação honesta sobre a BNCC. Recebeu apresentação de slides. Recebeu apostila. Recebeu cobranças.</p>
+            <p class="highlight">Mas nunca recebeu clareza.<br />E clareza é o que você vai encontrar aqui.</p>
+          </div>
+
+          <!--
+            ┌────────────────────────────────────────────────┐
+            │  FOTO SUGERIDA: professores em reunião         │
+            │  pedagógica, expressão de dúvida ou cansaço.  │
+            │  Estilo documental. Resolução: 700×300px       │
+            │  CSS: background-image: url('reuniao.jpg')     │
+            └────────────────────────────────────────────────┘
+          -->
+          <div class="pain-img-wrap">
+            <div class="img-hint">
+              <strong>Foto: professores em reunião pedagógica</strong>
+              Estilo documental · ambiente escolar real
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: quotes card -->
+        <div>
+          <div class="pain-quotes-card">
+            <div class="card-label">O que passa pela sua cabeça</div>
+
+            <div class="pain-quote-item">
+              <div class="q-icon">?</div>
+              <div class="q-text">"Será que eu deveria entender melhor isso?"</div>
+            </div>
+            <div class="pain-quote-item">
+              <div class="q-icon">?</div>
+              <div class="q-text">"Será que meu planejamento está errado?"</div>
+            </div>
+            <div class="pain-quote-item">
+              <div class="q-icon">?</div>
+              <div class="q-text">"Será que vou ser cobrado por não seguir à risca?"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       SOLUTION
+  ══════════════════════════════════ -->
+  <section class="solution">
+    <div class="container">
+
+      <div class="solution-intro">
+        <div class="label label-light">O que você vai aprender</div>
+        <h2>No workshop BNCC Sem Sofrência, você vai aprender:</h2>
+        <p>Um método prático, direto e aplicável — que já passou por mais de 20.000 professores em todo o Brasil.</p>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <span class="ck">✔</span>
+          <span class="ck-body">O que a BNCC <strong>realmente pede de você</strong> — e o que é burocracia que pode ser simplificada sem medo</span>
+        </li>
+        <li>
+          <span class="ck">✔</span>
+          <span class="ck-body">Como <strong>traduzir competências e habilidades</strong> para decisões práticas de planejamento — sem decorar siglas</span>
+        </li>
+        <li>
+          <span class="ck">✔</span>
+          <span class="ck-body">Como criar uma <strong>linguagem pedagógica comum</strong> na sua escola — coordenação, professores e direção falando a mesma língua</span>
+        </li>
+        <li>
+          <span class="ck">✔</span>
+          <span class="ck-body">Como usar <strong>março como ajuste de rota</strong> — sem jogar fora o que já foi feito nem recomeçar do zero</span>
+        </li>
+        <li>
+          <span class="ck">✔</span>
+          <span class="ck-body">Como sair com um <strong>plano claro para o restante do semestre</strong> — aplicável na segunda-feira seguinte</span>
+        </li>
+      </ul>
+
+      <!-- NOT vs IS -->
+      <div class="not-section">
+        <div class="not-card dark">
+          <div class="card-tag">Isto NÃO é</div>
+          <h3>Mais uma palestra sobre a BNCC</h3>
+          <ul class="not-list">
+            <li>47 slides com competências gerais</li>
+            <li>Leitura coletiva do documento oficial</li>
+            <li>Debate filosófico sobre educação no séc. XXI</li>
+            <li>Teoria desconectada da realidade</li>
+          </ul>
+        </div>
+        <div class="not-card amber-border">
+          <div class="card-tag">Isto É</div>
+          <h3>Workshop prático, direto e com método</h3>
+          <ul class="not-list">
+            <li>Método aplicado com +20.000 professores</li>
+            <li>Clareza sobre o que a BNCC realmente pede</li>
+            <li>Plano para aplicar na semana seguinte</li>
+            <li>Formação que chega na sala de aula</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-num">20.000+</div>
+          <div class="stat-sub">Professores formados</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">20+</div>
+          <div class="stat-sub">Anos de formação docente</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100</div>
+          <div class="stat-sub">Escolas · Rede Salesiana</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2.080</div>
+          <div class="stat-sub">Professores acompanhados</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       AUTHORITY
+  ══════════════════════════════════ -->
+  <section class="authority" id="paulo">
+    <div class="container">
+      <div class="authority-grid">
+
+        <!-- Photo column -->
+        <div class="authority-photo-wrap">
+          <!--
+            ┌──────────────────────────────────────────────────┐
+            │  FOTO PRINCIPAL DO PAULO                         │
+            │  Retrato vertical (4:5), expressão acolhedora.   │
+            │  Contexto: palco, sala de aula ou close          │
+            │  Resolução: 880×1100px mínimo                    │
+            │  Troque o fundo do .authority-img por:           │
+            │  background: url('paulo-portrait.jpg')           │
+            │              center top / cover no-repeat;       │
+            └──────────────────────────────────────────────────┘
+          -->
+          <div class="authority-img">
+            <div class="authority-img-hint">
+              <div class="initials">PT</div>
+              <div class="caption">Foto do Prof. Paulo · retrato vertical</div>
+            </div>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="authority-badge-floating">
+            <div class="badge-num">20k+</div>
+            <div class="badge-txt">professores formados</div>
+          </div>
+          <div class="authority-badge2">
+            <div class="badge-num">20+</div>
+            <div class="badge-txt">anos de experiência</div>
+          </div>
+        </div>
+
+        <!-- Content column -->
+        <div class="authority-content">
+          <div class="label">Quem vai conduzir este workshop</div>
+          <h2>Prof. Paulo<br />Tomazinho</h2>
+
+          <p class="authority-body">
+            Paulo Tomazinho é doutor em educação, pesquisador e formador de professores com mais de <strong>20 anos de experiência</strong> na sala de aula e na formação docente.
+          </p>
+          <p class="authority-body">
+            Seu trabalho é reconhecido por escolas privadas, redes públicas e secretarias de educação em todo o Brasil. Já formou <strong>mais de 20.000 professores</strong> com um princípio simples:
+          </p>
+
+          <div class="authority-quote">
+            <p>"Formação docente que não chega na sala de aula não é formação. É certificado."</p>
+          </div>
+
+          <p class="authority-body">
+            Ele atendeu redes como a <strong>Rede Salesiana</strong> — 100 escolas, 2.080 professores, 12 meses de acompanhamento — e continua comprometido com uma educação que funciona onde importa: <strong>na prática pedagógica real</strong>.
+          </p>
+
+          <!--
+            ┌──────────────────────────────────────────────────┐
+            │  FOTO CONTEXTUAL DO PAULO                        │
+            │  Paulo com professores ou em sala de formação.   │
+            │  Estilo documental, não posado.                  │
+            │  Resolução sugerida: 700×280px (horizontal)      │
+            │  Troque o fundo do .authority-context-img por:   │
+            │  background: url('paulo-contexto.jpg')           │
+            │              center/cover no-repeat;             │
+            └──────────────────────────────────────────────────┘
+          -->
+          <div class="authority-context-img">
+            <div class="img-note">
+              <strong>Foto: Paulo com professores / formação em grupo</strong>
+              estilo espontâneo · horizontal · 700×280px
+            </div>
+          </div>
+
+          <div class="tags-row">
+            <span class="tag">Doutor em Educação</span>
+            <span class="tag">20+ anos de formação docente</span>
+            <span class="tag">Rede Salesiana</span>
+            <span class="tag">Redes Públicas e Privadas</span>
+            <span class="tag">Meta Aprendizagem</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════ -->
+  <section class="final-cta" id="inscricao">
+    <div class="final-cta-grid">
+
+      <!-- Left: content -->
+      <div class="final-cta-content">
+        <div class="label label-light">Inscrição gratuita</div>
+        <h2>Março é o momento<br />certo. Não deixa passar.</h2>
+        <p class="final-cta-body">
+          Março é quando o planejamento ainda pode ser ajustado. <strong>Abril começa a cobrar o resultado.</strong><br /><br />
+          1º de abril é a última chance de virar a chave antes do primeiro bimestre fechar. Se você quer chegar ao fim de 2026 com a sensação de que ensinou bem — este é o ponto de partida.
+        </p>
+
+        <div class="event-grid">
+          <div class="event-cell">
+            <div class="ev-icon">📅</div>
+            <div class="ev-label">Data</div>
+            <div class="ev-val">1º de abril de 2026</div>
+          </div>
+          <div class="event-cell">
+            <div class="ev-icon">🕢</div>
+            <div class="ev-label">Horário</div>
+            <div class="ev-val">19h30 · Brasília</div>
+          </div>
+          <div class="event-cell">
+            <div class="ev-icon">📺</div>
+            <div class="ev-label">Plataforma</div>
+            <div class="ev-val">Ao vivo · YouTube</div>
+          </div>
+          <div class="event-cell">
+            <div class="ev-icon">💰</div>
+            <div class="ev-label">Investimento</div>
+            <div class="ev-val">100% Gratuito</div>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-amber btn-arrow">Garantir minha vaga gratuita</a>
+        <p class="cta-note">Após a inscrição, você receberá o link do YouTube e um lembrete por e-mail/WhatsApp antes do início.</p>
+      </div>
+
+      <!-- Right: image
+           ┌──────────────────────────────────────────────────┐
+           │  FOTO: Paulo em palestra ou conversa próxima     │
+           │  Vertical, expressão de convicção ou cuidado.    │
+           │  Resolução: 840×1280px                           │
+           │  Troque o fundo do .final-cta-img por:           │
+           │  background: url('paulo-palestra.jpg')           │
+           │              center/cover no-repeat;             │
+           └──────────────────────────────────────────────────┘
+      -->
+      <div class="final-cta-img">
+        <div class="final-cta-img-inner">
+          <div class="final-cta-img-hint">
+            <div class="ph-icon">▣</div>
+            <div class="ph-text">
+              <strong>Foto: Paulo em palestra / close expressivo</strong>
+              vertical · 840×1280px
+            </div>
+          </div>
+        </div>
+        <div class="final-cta-quote">
+          <p>"Formação continuada não acontece em um evento. Mas todo percurso precisa de um primeiro passo."</p>
+          <div class="q-attr">Prof. Paulo Tomazinho · Escola de Didática</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-brand">
+      Escola de <span>Didática</span> &nbsp;·&nbsp; Desenvolvimento Docente Continuado &nbsp;·&nbsp; Prof. Paulo Tomazinho &nbsp;·&nbsp; Meta Aprendizagem
+    </div>
+    <div class="footer-copy">© 2026 · Todos os direitos reservados</div>
+  </footer>
+
+  <!-- ══════════════════════════════════
+       EXIT INTENT POPUP
+  ══════════════════════════════════ -->
+  <div class="popup-overlay" id="popup" role="dialog" aria-modal="true">
+    <div class="popup">
+      <div class="popup-top">
+        <button class="popup-close" onclick="closePopup()" aria-label="Fechar">✕</button>
+        <div class="pt-label">Antes de sair</div>
+        <h3>Este workshop é gratuito e ao vivo.<br />Vai mesmo perder?</h3>
+      </div>
+      <div class="popup-body">
+        <p>É só 1º de abril, às 19h30, no YouTube. Sem custo, sem formulário longo. Um workshop que pode mudar a forma como você usa a BNCC — de hoje até o fim do ano.</p>
+        <a href="#inscricao" class="btn btn-amber btn-arrow" style="width:100%; justify-content:center;" onclick="closePopup()">Quero minha vaga gratuita</a>
+        <button class="popup-stay" onclick="closePopup()">Não, vou sair assim mesmo.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════ -->
+  <script>
+    /* ── Countdown ── */
+    (function () {
+      var target = new Date('2026-04-01T19:30:00-03:00').getTime();
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) { ['d','h','m','s'].forEach(function(id){ document.getElementById('cd-'+id).textContent = '00'; }); return; }
+        document.getElementById('cd-d').textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById('cd-h').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+        document.getElementById('cd-m').textContent = pad(Math.floor(diff % 3600000 / 60000));
+        document.getElementById('cd-s').textContent = pad(Math.floor(diff % 60000 / 1000));
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+
+    /* ── Exit intent ── */
+    (function () {
+      var shown = false;
+      function show() { if (shown) return; shown = true; document.getElementById('popup').classList.add('open'); }
+      document.addEventListener('mouseleave', function (e) { if (e.clientY < 24) show(); });
+      setTimeout(function () { if (!shown) show(); }, 70000);
+      document.getElementById('popup').addEventListener('click', function (e) { if (e.target === this) closePopup(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+    })();
+
+    function closePopup() { document.getElementById('popup').classList.remove('open'); }
+  </script>
+</body>
+</html>
